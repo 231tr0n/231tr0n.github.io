@@ -9,7 +9,7 @@
 		"build": "vite build",
 		"preview": "vite preview",
 		"show-deps-updates": "npm-check-updates",
-		"update-deps": "npx --yes npm-check-updates -u && npm install",
+		"update-deps": "npx --yes npm-check-updates -u && npm install --ignore-scripts",
 		"prepare": "svelte-kit sync || echo ''",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json && npm run check:sw",
 		"check:sw": "tsc -p src/service-worker/tsconfig.json --noEmit",
