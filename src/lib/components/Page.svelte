@@ -102,7 +102,6 @@
 		padding: 5px;
 		position: sticky;
 		top: 0;
-		display: flex;
 		z-index: var(--z-index-scrollspy);
 	}
 </style>

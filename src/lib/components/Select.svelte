@@ -123,12 +123,11 @@
 	});
 </script>
 
-<div bind:this={selectRoot} class="select-root" class:fixedWidth>
+<div bind:this={selectRoot} class="select-root">
 	<button
 		bind:this={selectContext}
 		id={triggerId}
 		class="select-context"
-		class:fixedWidth
 		class:zeltron-strong-component={colored}
 		aria-controls={open ? menuId : undefined}
 		aria-expanded={open}
@@ -139,23 +138,13 @@
 		type="button">
 		<span class="select-label">{localItems.at(currentItem)}</span>
 		{#if open}
-			<svg
-				fill="currentColor"
-				height="15"
-				viewBox="0 0 16 16"
-				width="15"
-				xmlns="http://www.w3.org/2000/svg">
+			<svg fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
 				<path
 					d="M7.646 4.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1-.708.708L8 5.707l-5.646 5.647a.5.5 0 0 1-.708-.708l6-6z"
 					fill-rule="evenodd" />
 			</svg>
 		{:else}
-			<svg
-				fill="currentColor"
-				height="15"
-				viewBox="0 0 16 16"
-				width="15"
-				xmlns="http://www.w3.org/2000/svg">
+			<svg fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
 				<path
 					d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"
 					fill-rule="evenodd" />
@@ -209,24 +198,11 @@
 		width: fit-content;
 	}
 
-	.select-root.fixedWidth {
-		width: 100%;
-		display: flex;
-		justify-content: center;
-	}
-
 	.select-context {
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
-		position: relative;
 		min-height: 24px;
-		white-space: nowrap;
-	}
-
-	.select-context.fixedWidth {
-		width: max-content;
-		max-width: 100%;
 	}
 
 	.select-label {
@@ -240,7 +216,7 @@
 		position: absolute;
 		top: 100%;
 		left: 50%;
-		transform: translate(-50%, 0%);
+		transform: translateX(-50%);
 		min-width: 100%;
 	}
 
