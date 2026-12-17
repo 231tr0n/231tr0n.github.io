@@ -26,7 +26,7 @@
 		"@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
 		"@eslint/css": "^2.0.1",
 		"@eslint/js": "^10.0.1",
-		"@html-eslint/eslint-plugin": "^0.69.0",
+		"@html-eslint/eslint-plugin": "^0.70.0",
 		"@sveltejs/adapter-static": "^4.0.1",
 		"@sveltejs/kit": "^3.5.2",
 		"@sveltejs/load-config": "^0.2.4",
