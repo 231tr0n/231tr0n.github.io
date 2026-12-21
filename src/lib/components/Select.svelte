@@ -34,15 +34,9 @@
 		return longest;
 	});
 
-	const setWidth = (node: HTMLSpanElement, initial: string) => {
+	const setWidth = (initial: string) => (node: HTMLSpanElement) => {
 		node.textContent = initial;
 		selectContext.style.width = `${String(Math.ceil(node.clientWidth) + selectPaddingOffset)}px`;
-		return {
-			update(largestVal: string) {
-				node.textContent = largestVal;
-				selectContext.style.width = `${String(Math.ceil(node.clientWidth) + selectPaddingOffset)}px`;
-			}
-		};
 	};
 
 	const focusOption = (index: number) => {
@@ -127,8 +121,7 @@
 	<button
 		bind:this={selectContext}
 		id={triggerId}
-		class="select-context"
-		class:zeltron-strong-component={colored}
+		class={['select-context', colored && 'zeltron-strong-component']}
 		aria-controls={open ? menuId : undefined}
 		aria-expanded={open}
 		aria-haspopup="listbox"
@@ -152,7 +145,7 @@
 		{/if}
 	</button>
 	{#if !fixedWidth}
-		<span class="measure" aria-hidden="true" use:setWidth={largest}></span>
+		<span class="measure" {@attach setWidth(largest)} aria-hidden="true"></span>
 	{/if}
 	{#if open}
 		<div

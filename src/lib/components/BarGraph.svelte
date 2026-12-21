@@ -34,12 +34,8 @@
 		if (table) table.style.height = fullscreenState ? '100%' : `${String(height)}vh`;
 	});
 
-	const setBarHeight = (el: HTMLDivElement, value: number) => {
-		const apply = (barHeight: number) => {
-			el.style.height = `${String(barHeight)}%`;
-		};
-		apply(value);
-		return { update: apply };
+	const setBarHeight = (value: number) => (el: HTMLDivElement) => {
+		el.style.height = `${String(value)}%`;
 	};
 </script>
 
@@ -59,7 +55,7 @@
 					<tr>
 						{#each entries as [key, value] (key)}
 							<td class="plot">
-								<div class="bar zeltron-component" use:setBarHeight={value}></div>
+								<div class="bar zeltron-component" {@attach setBarHeight(value)}></div>
 							</td>
 						{/each}
 					</tr>

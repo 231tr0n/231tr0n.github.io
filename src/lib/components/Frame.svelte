@@ -46,11 +46,14 @@
 	});
 </script>
 
-<div class="frame-wrapper zeltron-flex-middle zeltron-body-background" class:compact>
+<div class={['frame-wrapper zeltron-flex-middle zeltron-body-background', compact && 'compact']}>
 	<div
 		bind:this={frameDiv}
-		class="zeltron-thick-component-border {frameClass}"
-		class:zeltron-body-background={fullscreenState}>
+		class={[
+			'zeltron-thick-component-border',
+			frameClass,
+			fullscreenState && 'zeltron-body-background'
+		]}>
 		<div class="filename context zeltron-component">
 			<span>{label}</span>
 			{#if caption}
