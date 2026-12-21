@@ -15,5 +15,11 @@
 		"erasableSyntaxOnly": true
 	},
 	"include": ["src", "vite.config.ts"],
-	"exclude": ["src/service-worker"]
+	"exclude": ["src/service-worker"],
+	"contentMappers": [
+		{
+			"package": "@sveltejs/ts-content-mapper",
+			"include": ["src/**/*"]
+		}
+	]
 }

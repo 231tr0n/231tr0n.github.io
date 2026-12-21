@@ -186,6 +186,18 @@ export default defineConfig(
 		}
 	},
 	{
+		files: ['**/*.ts', '**/*.js'],
+		languageOptions: {
+			parser: ts.parser,
+			parserOptions: {
+				projectService: {
+					EXPERIMENTAL_backend: { type: 'tsgo', runExternalCode: true }
+				},
+				extraFileExtensions: []
+			}
+		}
+	},
+	{
 		files: ['**/*.svelte', '**/*.svelte.ts', '**/*.svelte.js'],
 		languageOptions: {
 			parserOptions: {
