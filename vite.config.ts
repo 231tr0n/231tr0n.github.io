@@ -1,7 +1,7 @@
 import adapter from '@sveltejs/adapter-static';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import { defineConfig } from 'vitest/config';
-import { normalizePath } from 'vite';
+import { normalizePath, perEnvironmentPlugin } from 'vite';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { svelteTesting } from '@testing-library/svelte/vite';
 import { visualizer } from 'rollup-plugin-visualizer';
@@ -57,7 +57,10 @@ export default defineConfig(({ command, isPreview }) => ({
 			}
 		}),
 		svelteTesting(),
-		visualizer(),
+		// Only visualize the client bundle; SSR and service-worker builds would overwrite stats.html.
+		perEnvironmentPlugin('visualizer-client', (environment) =>
+			environment.name === 'client' ? visualizer() : false
+		),
 		{
 			name: 'static-watch',
 			configureServer(server) {
