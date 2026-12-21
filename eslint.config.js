@@ -27,7 +27,9 @@ const esxConfigKey = esRestrictConfigKeys.sort((a, b) => {
 	const vb = parseInt(b.match(/es(\d+)/)?.[1] ?? '0', 10);
 	return vb - va;
 })[0];
+if (!esxConfigKey) throw new Error('No ESLint es-x config found');
 const esxConfig = new Map(Object.entries(esx.configs)).get(esxConfigKey);
+if (!esxConfig) throw new Error(`ESLint es-x config not found: ${esxConfigKey}`);
 
 export default defineConfig(
 	includeIgnoreFile(gitignorePath),
@@ -89,8 +91,7 @@ export default defineConfig(
 				...globals.node
 			},
 			parserOptions: {
-				projectService: true,
-				extraFileExtensions: ['.svelte']
+				projectService: true
 			}
 		},
 		rules: {
@@ -192,15 +193,16 @@ export default defineConfig(
 			parserOptions: {
 				projectService: {
 					EXPERIMENTAL_backend: { type: 'tsgo', runExternalCode: true }
-				},
-				extraFileExtensions: []
+				}
 			}
 		}
 	},
 	{
-		files: ['**/*.svelte', '**/*.svelte.ts', '**/*.svelte.js'],
+		files: ['**/*.svelte'],
 		languageOptions: {
 			parserOptions: {
+				projectService: true,
+				extraFileExtensions: ['.svelte'],
 				parser: ts.parser,
 				svelteConfig
 			}

@@ -1,6 +1,7 @@
 {
 	"extends": "$app/tsconfig",
 	"compilerOptions": {
+		"types": ["$app/types", "node"],
 		"strict": true,
 		"allowUnreachableCode": false,
 		"allowUnusedLabels": false,
@@ -14,7 +15,7 @@
 		"noUnusedParameters": true,
 		"erasableSyntaxOnly": true
 	},
-	"include": ["src", "vite.config.ts"],
+	"include": ["src", "vite.config.ts", "prettier.config.js", "eslint.config.js"],
 	"exclude": ["src/service-worker"],
 	"contentMappers": [
 		{

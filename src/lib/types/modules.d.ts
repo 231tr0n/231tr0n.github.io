@@ -1,3 +1,5 @@
+declare module 'eslint-plugin-promise';
+
 declare module 'ace-code/src/keyboard/vim' {
 	const vim: { handler: import('ace-code').Ace.KeyboardHandler };
 	export default vim;

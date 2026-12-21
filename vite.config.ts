@@ -46,7 +46,11 @@ export default defineConfig(({ command, isPreview }) => ({
 	plugins: [
 		sveltekit({
 			preprocess: vitePreprocess(),
-			compilerOptions: { runes: true },
+			compilerOptions: {
+				// Force runes mode for the project, except for libraries.
+				runes: ({ filename }) =>
+					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
+			},
 			adapter: adapter({ precompress: true, fallback: '404.html' }),
 			paths: {
 				base: getBasePath(command === 'serve' && isPreview !== true)
