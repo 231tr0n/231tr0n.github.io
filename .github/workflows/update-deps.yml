@@ -67,29 +67,58 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+    outputs:
+      pull-request-number: ${{ steps.create-pr.outputs.pull-request-number }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+          persist-credentials: false
       - name: Download dependency diff
         uses: actions/download-artifact@v8
         with:
           name: deps-patch
+          path: ${{ runner.temp }}
       - name: Apply dependency diff
         run: |
-          git apply --index deps.patch
-          # A compromised dependency must not be able to smuggle a change to
-          # the CI definitions into a PR that is created with a write token.
-          if git diff --cached --name-only | grep -qE '^\.github/'; then
-            echo "refusing to open a PR that modifies .github/" >&2
+          git apply --index "${{ runner.temp }}/deps.patch"
+          # A compromised dependency must not be able to smuggle arbitrary
+          # changes into a PR that is created with a write token.
+          unexpected=$(git diff --cached --name-only | grep -Ev '^(package\.json|package-lock\.json|stats\.html)$' || true)
+          if [ -n "$unexpected" ]; then
+            echo "refusing to open a PR with unexpected files:" >&2
+            printf '%s\n' "$unexpected" >&2
             exit 1
           fi
-      - uses: peter-evans/create-pull-request@v8
-        with:
-          commit-message: |
-            chore: upgrade deps
-          title: |
-            chore: upgrade deps
-          body: Updated dependencies
-          branch: update-dependencies
+      - name: Create pull request
+        id: create-pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git checkout -B update-dependencies
+          git commit -m 'chore: upgrade deps'
+          git push --force-with-lease origin update-dependencies
+          pr_number=$(gh pr list --head update-dependencies --base main --state open --json number --jq '.[0].number // empty')
+          if [ -n "$pr_number" ]; then
+            gh pr edit "$pr_number" --title 'chore: upgrade deps' --body 'Updated dependencies'
+          else
+            gh pr create --base main --head update-dependencies --title 'chore: upgrade deps' --body 'Updated dependencies'
+            pr_number=$(gh pr view update-dependencies --json number --jq .number)
+          fi
+          echo "pull-request-number=${pr_number}" >> "$GITHUB_OUTPUT"
+
+  trigger-ci:
+    needs: create-pr
+    if: needs.create-pr.outputs.pull-request-number != ''
+    permissions:
+      actions: write
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Pull Request CI
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pull-request.yml --repo "$GITHUB_REPOSITORY" --ref update-dependencies
