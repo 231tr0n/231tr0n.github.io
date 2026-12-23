@@ -69,6 +69,7 @@ jobs:
       pull-requests: write
     outputs:
       pull-request-number: ${{ steps.create-pr.outputs.pull-request-number }}
+      head-sha: ${{ steps.create-pr.outputs.head-sha }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -101,6 +102,7 @@ jobs:
           git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git checkout -B update-dependencies
           git commit -m 'chore: upgrade deps'
+          echo "head-sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           git push --force-with-lease origin update-dependencies
           pr_number=$(gh pr list --head update-dependencies --base main --state open --json number --jq '.[0].number // empty')
           if [ -n "$pr_number" ]; then
@@ -118,6 +120,26 @@ jobs:
       actions: write
     runs-on: ubuntu-latest
     steps:
+      - name: Remove approval-gated PR runs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ needs.create-pr.outputs.head-sha }}
+        run: |
+          # PRs authored with GITHUB_TOKEN trigger pull_request runs parked in
+          # action_required (GitHub's 2026 recursion guard). Those runs would
+          # only hit the skip condition on approval anyway, so remove them and
+          # rely on the workflow_dispatch run below.
+          for _ in $(seq 1 15); do
+            run_ids=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$HEAD_SHA&event=pull_request&status=action_required" --jq '.workflow_runs[].id')
+            if [ -n "$run_ids" ]; then
+              for run_id in $run_ids; do
+                gh api --method POST "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/cancel" >/dev/null 2>&1 || true
+                gh api --method DELETE "repos/$GITHUB_REPOSITORY/actions/runs/$run_id" >/dev/null 2>&1 || true
+              done
+              break
+            fi
+            sleep 2
+          done
       - name: Trigger Pull Request CI
         env:
           GH_TOKEN: ${{ github.token }}
