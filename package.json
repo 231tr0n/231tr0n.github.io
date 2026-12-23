@@ -28,7 +28,7 @@
 		"@eslint/js": "^10.0.1",
 		"@html-eslint/eslint-plugin": "^0.70.0",
 		"@sveltejs/adapter-static": "^4.0.2",
-		"@sveltejs/kit": "^3.6.0",
+		"@sveltejs/kit": "^3.7.0",
 		"@sveltejs/load-config": "^0.2.4",
 		"@sveltejs/ts-content-mapper": "^0.2.2",
 		"@sveltejs/vite-plugin-svelte": "^7.4.0",
