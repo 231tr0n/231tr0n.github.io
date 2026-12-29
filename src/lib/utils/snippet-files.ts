@@ -1,7 +1,7 @@
 import type { FileState } from '#lib/types/index.js';
 import { cachedFetch } from './fetch-cache';
 
-interface SnippetFileStates {
+export interface SnippetFileStates {
 	js: FileState;
 	storage: FileState;
 	css: FileState;

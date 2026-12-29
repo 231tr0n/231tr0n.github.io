@@ -7,7 +7,7 @@ import {
 	styleTrack
 } from './scrollbar-core.js';
 
-interface AceTrackEntry {
+export interface AceTrackEntry {
 	el: HTMLElement;
 	track: HTMLElement;
 	thumb: HTMLElement;

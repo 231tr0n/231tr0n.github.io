@@ -7,7 +7,7 @@ import {
 	scrollbarTrackOverhang
 } from '#lib/constants/app.constants.js';
 
-interface InlineStyle {
+export interface InlineStyle {
 	value: string;
 	priority: string;
 }

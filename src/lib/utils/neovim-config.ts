@@ -1,6 +1,6 @@
 const HEADING_PREFIX = '-- ';
 
-interface NeovimConfigSection {
+export interface NeovimConfigSection {
 	heading: string;
 	block: string;
 }
